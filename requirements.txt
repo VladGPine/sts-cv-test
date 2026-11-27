@@ -1,0 +1,8 @@
+pillow==13.0.0
+pydantic==2.14.4
+pytest==9.2.0
+PyYAML==6.0.4
+tensorboard==2.21.0
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.220

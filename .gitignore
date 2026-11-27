@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# IDE
+.idea/
+.DS_Store
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.cache
+
+# Generated sample images
+reports/samples/*
+!reports/samples/.gitkeep
+
+# Experiments: logs and weights
+runs/*
+!runs/.gitkeep
+*.pt
+*.onnx
+
+# Secrets
+.env
