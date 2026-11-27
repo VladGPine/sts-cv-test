@@ -15,7 +15,7 @@ def create_box(line: str, n_classes: int) -> YoloBox:
 
 
 def test_valid_line():
-    box = create_box('0 0.5 0.25 0.1 0.3', 3)
+    box = create_box('0 0.5 0.25 0.1 0.3', n_classes=3)
 
     assert box.model_dump() == {'class_id': 0, 'x': 0.5, 'y': 0.25, 'w': 0.1, 'h': 0.3}
 
@@ -38,8 +38,56 @@ def test_valid_line():
 )
 def test_invalid_value(line, bad_field):
     with pytest.raises(ValidationError) as exc_info:
-        create_box(line, 3)
+        create_box(line, n_classes=3)
 
     error_fields = exc_info.value.errors()[0]
 
     assert error_fields['loc'][0] == bad_field
+
+
+@pytest.mark.parametrize(
+    'line',
+    [
+        pytest.param('0 0.5 0.5 0 0.2', id='zero_width'),
+        pytest.param('0 0.5 0.5 0.2 0', id='zero_height'),
+        pytest.param('0 0.5 0.5 0 0', id='zero_both')
+    ]
+)
+def test_zero_size_box(line):
+    with pytest.raises(ValidationError) as exc_info:
+        create_box(line, n_classes=3)
+
+    errors = exc_info.value.errors()
+
+    assert [(err['type'], err['loc']) for err in errors] == [('size_error', ())]
+
+
+@pytest.mark.parametrize(
+    'line',
+    [
+        pytest.param('0 0.95 0.5 0.2 0.2', id='right_edge'),
+        pytest.param('0 0.05 0.5 0.2 0.2', id='left_edge'),
+        pytest.param('0 0.5 0.95 0.2 0.2', id='bottom_edge'),
+        pytest.param('0 0.5 0.05 0.2 0.2', id='top_edge'),
+        pytest.param('0 0 0 1 1', id='full_box_at_corner')
+    ]
+)
+def test_box_outside_image(line):
+    with pytest.raises(ValidationError) as exc_info:
+        create_box(line, n_classes=3)
+
+    errors = exc_info.value.errors()
+    assert [(err['type'], err['loc']) for err in errors] == [('outside_of_image', ())]
+
+
+@pytest.mark.parametrize(
+    'line',
+    [
+        pytest.param('0 0.5 0.5 1 1', id='full_image'),
+        pytest.param('0 0.1 0.1 0.2 0.2', id='touches_top_left'),
+        pytest.param('0 0.9 0.9 0.2 0.2', id='touches_bottom_right'),
+        pytest.param('0 0.9000001 0.5 0.2 0.2', id='float_rounding_tolerated')
+    ]
+)
+def test_box_touching_edges_accepted(line):
+    create_box(line, n_classes=3)

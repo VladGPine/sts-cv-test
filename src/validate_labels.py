@@ -1,8 +1,10 @@
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic_core import PydanticCustomError
 from pydantic_core.core_schema import ValidationInfo
 
+
 Coord = Field(ge=0.0, le=1.0, allow_inf_nan=False)
+BOUNDS_GAP = 1e-6
 
 
 class YoloBox(BaseModel):
@@ -13,7 +15,6 @@ class YoloBox(BaseModel):
     y: float = Coord
     w: float = Coord
     h: float = Coord
-
 
     @field_validator('class_id')
     @classmethod
@@ -32,3 +33,23 @@ class YoloBox(BaseModel):
 
         return value
 
+    @model_validator(mode='after')
+    def check_box_geometry(self) -> 'YoloBox':
+        left = self.x - self.w / 2
+        right = self.x + self.w / 2
+        top = self.y - self.h / 2
+        bottom = self.y + self.h / 2
+
+        if self.w == 0 or self.h == 0:
+            raise PydanticCustomError(
+                'size_error',
+                '0-size box'
+            )
+
+        if left < -BOUNDS_GAP or top < -BOUNDS_GAP or right > 1 + BOUNDS_GAP or bottom > 1 + BOUNDS_GAP:
+            raise PydanticCustomError(
+                'outside_of_image',
+                'a border is outside of image'
+            )
+
+        return self
