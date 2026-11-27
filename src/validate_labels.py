@@ -1,10 +1,14 @@
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, ValidationError, ValidationInfo
 from pydantic_core import PydanticCustomError
-from pydantic_core.core_schema import ValidationInfo
 
 
 Coord = Field(ge=0.0, le=1.0, allow_inf_nan=False)
 BOUNDS_GAP = 1e-6
+FIELDS = ['class_id', 'x', 'y', 'w', 'h']
+PARSING_ERRORS = {'int_parsing', 'int_from_float', 'float_parsing'}
+CUSTOM_ERRORS = {'unknown_class', 'size_error', 'outside_of_image'}
 
 
 class YoloBox(BaseModel):
@@ -53,3 +57,64 @@ class YoloBox(BaseModel):
             )
 
         return self
+
+
+class Issue(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    file: str
+    line: int | None = None
+    code: str
+    severity: Literal['error', 'warning']
+    message: str
+
+
+def _error_code(err: dict) -> str:
+    if err['type'] in CUSTOM_ERRORS:
+        return err['type']
+    if err['type'] in PARSING_ERRORS:
+        return 'bad_format'
+    if err['loc'] == ('class_id',):
+        return 'unknown_class'
+
+    return 'coord_out_of_range'
+
+
+def check_line(file: str, line: str, line_number: int, n_classes: int) -> list[Issue]:
+    tokens = line.split()
+
+    if not tokens:
+        return [Issue(
+            file=file,
+            line=line_number,
+            code='blank_line',
+            severity='warning',
+            message='blank line'
+        )]
+
+    if len(tokens) != len(FIELDS):
+        return [Issue(
+            file=file,
+            line=line_number,
+            code='bad_format',
+            severity='error',
+            message=f'bad format, line contains {len(tokens)} tokens'
+        )]
+
+    try:
+        YoloBox.model_validate(
+            dict(zip(FIELDS, tokens)),
+            context={'n_classes': n_classes},
+        )
+    except ValidationError as exc:
+        return [
+            Issue(
+                file=file,
+                line=line_number,
+                code=_error_code(err),
+                severity='error',
+                message=err['msg']
+            ) for err in exc.errors()
+        ]
+
+    return []
