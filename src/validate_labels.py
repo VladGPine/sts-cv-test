@@ -1,3 +1,5 @@
+import argparse
+from collections import Counter
 from pathlib import Path
 from PIL import Image
 from typing import Literal
@@ -225,3 +227,80 @@ def check_image(path: Path) -> list[Issue]:
 
     return issues
 
+
+def load_classes(path: Path) -> list[str]:
+    file = path.name
+    text = path.read_text(encoding='utf-8-sig')
+    lines = [line.strip() for line in text.splitlines()]
+
+    while len(lines) != 0 and not lines[-1]:
+        lines.pop()
+
+    if not lines:
+        raise ValueError(f'{file}: no classes found')
+
+    if '' in lines:
+        raise ValueError(f'{file}: blank line in the middle')
+
+    if len(lines) != len(set(lines)):
+        raise ValueError(f'{file}: duplicate class names')
+
+    return lines
+
+
+def validate_dataset(dataset_dir: Path) -> list[Issue]:
+    classes = load_classes(dataset_dir / 'classes.txt')
+    images_dir = dataset_dir / 'images'
+    labels_dir = dataset_dir / 'labels'
+
+    issues = []
+    images = {}
+
+    for path in sorted(images_dir.iterdir()):
+        if path.name.startswith('.'):
+            continue
+
+        if path.suffix.lower() not in IMAGE_FORMATS:
+            issues.append(Issue(
+                file=path.name,
+                code='unexpected_file',
+                severity='warning',
+                message=f'unsupported extension {path.suffix!r}',
+            ))
+            continue
+
+        if path.stem in images:
+            issues.append(Issue(
+                file=path.name,
+                code='duplicate_stem',
+                severity='error',
+                message=f'same name as {images[path.stem].name}, both would use {path.stem}.txt',
+            ))
+            continue
+
+        images[path.stem] = path
+
+    labels = {path.stem: path for path in sorted(labels_dir.glob('*.txt'))}
+
+    for stem, image_path in images.items():
+        issues.extend(check_image(image_path))
+
+        if stem not in labels:
+            issues.append(Issue(
+                file=image_path.name,
+                code='label_missing',
+                severity='error',
+                message='no label file, image needs to be reviewed and annotated',
+            ))
+        else:
+            issues.extend(check_label_file(labels[stem], n_classes=len(classes)))
+
+    for stem in sorted(labels.keys() - images.keys()):
+        issues.append(Issue(
+            file=labels[stem].name,
+            code='orphan_label',
+            severity='warning',
+            message='label file has no matching image',
+        ))
+
+    return issues
