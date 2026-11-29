@@ -304,3 +304,25 @@ def validate_dataset(dataset_dir: Path) -> list[Issue]:
         ))
 
     return issues
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description='Validate YOLO dataset: images, labels, classes.txt')
+    parser.add_argument('dataset_dir', type=Path)
+    args = parser.parse_args()
+
+    issues = validate_dataset(args.dataset_dir)
+
+    for issue in issues:
+        location = f'{issue.file}:{issue.line}' if issue.line else issue.file
+        print(f'[{issue.severity}] {issue.code:<20} {location:<50}  {issue.message}')
+
+    print('-----------------', end='\n')
+    print('Summary:')
+
+    for code, count in Counter(issue.code for issue in issues).most_common():
+        print(f'  {code:<20} {count}')
+
+
+if __name__ == '__main__':
+    main()
