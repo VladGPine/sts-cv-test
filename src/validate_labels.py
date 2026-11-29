@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, ValidationError, ValidationInfo
@@ -118,3 +119,58 @@ def check_line(file: str, line: str, line_number: int, n_classes: int) -> list[I
         ]
 
     return []
+
+
+def check_label_file(path: Path, n_classes: int) -> list[Issue]:
+    file = path.name
+
+    try:
+        text = path.read_text(encoding='utf-8-sig')
+    except UnicodeDecodeError:
+        return [Issue(
+            file=file,
+            code='bad_encoding',
+            severity='error',
+            message='file has not an utf encoding'
+        )]
+
+    if not text.strip():
+        return [Issue(
+            file=file,
+            code='label_empty',
+            severity='warning',
+            message='file has no data'
+        )]
+
+    lines = text.splitlines()
+    issues = []
+    lines_without_duplicates = set()
+
+    for line_number, line in enumerate(lines, start=1):
+        issues.extend(check_line(
+            file=file,
+            line=line,
+            line_number=line_number,
+            n_classes=n_classes
+        ))
+
+        tokens = tuple(line.split())
+
+        if not tokens:
+            continue
+
+        if tokens in lines_without_duplicates:
+            issues.append(
+                Issue(
+                    file=file,
+                    line=line_number,
+                    code='duplicate_box',
+                    severity='warning',
+                    message='the box is duplicated'
+                )
+            )
+        else:
+            lines_without_duplicates.add(tokens)
+
+    return issues
+
