@@ -1,4 +1,5 @@
 from pathlib import Path
+from PIL import Image
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, ValidationError, ValidationInfo
@@ -10,6 +11,8 @@ BOUNDS_GAP = 1e-6
 FIELDS = ['class_id', 'x', 'y', 'w', 'h']
 PARSING_ERRORS = {'int_parsing', 'int_from_float', 'float_parsing'}
 CUSTOM_ERRORS = {'unknown_class', 'size_error', 'outside_of_image'}
+IMAGE_FORMATS = {'.jpg': 'JPEG', '.jpeg': 'JPEG', '.png': 'PNG', '.bmp': 'BMP'}
+EXIF_ORIENTATION = 0x0112
 
 
 class YoloBox(BaseModel):
@@ -171,6 +174,54 @@ def check_label_file(path: Path, n_classes: int) -> list[Issue]:
             )
         else:
             lines_without_duplicates.add(tokens)
+
+    return issues
+
+
+def check_image(path: Path) -> list[Issue]:
+    file = path.name
+
+    if path.stat().st_size == 0:
+        return [Issue(
+            file=file,
+            code='image_corrupt',
+            severity='error',
+            message='file is empty'
+        )]
+
+    try:
+        with Image.open(path) as img:
+            img.verify()
+        with Image.open(path) as img:
+            img.load()
+            image_format = img.format
+            orientation = img.getexif().get(EXIF_ORIENTATION, 1)
+    except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as exc:
+        return [Issue(
+            file=file,
+            code='image_corrupt',
+            severity='error',
+            message=str(exc)
+        )]
+
+    issues = []
+    expected_extension = IMAGE_FORMATS.get(path.suffix.lower())
+
+    if image_format != expected_extension:
+        issues.append(Issue(
+            file=file,
+            code='extension_mismatch',
+            severity='warning',
+            message=f'expected extension: {path.suffix}, actual extension: {image_format}'
+        ))
+
+    if orientation != 1:
+        issues.append(Issue(
+            file=file,
+            code='exif_rotated',
+            severity='warning',
+            message=f'EXIF orientation is {orientation}'
+        ))
 
     return issues
 
