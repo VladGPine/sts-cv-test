@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -97,6 +98,11 @@ def render_samples(dataset_dir: Path, output_dir: Path, classes: list[str]) -> l
         saved.append(output_path)
 
     return saved
+
+
+def file_sha256(path: Path) -> str:
+    with open(path, 'rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
 if __name__ == '__main__':
