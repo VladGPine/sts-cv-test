@@ -139,3 +139,15 @@ def test_issues_are_returned_in_stable_order(dataset):
 
     files = [i.file for i in validate_dataset(dataset)]
     assert files == ['a.jpg', 'b.jpg', 'c.jpg']
+
+
+def test_labels_can_come_from_another_folder(dataset, tmp_path):
+    add_image(dataset, 'a.jpg')
+    add_label(dataset, 'a.txt', content='7 0.5 0.5 0.2 0.2\n')
+
+    fixed_labels = tmp_path / 'fixed'
+    fixed_labels.mkdir()
+    (fixed_labels / 'a.txt').write_text('0 0.5 0.5 0.2 0.2\n', encoding='utf-8')
+
+    assert validate_dataset(dataset, labels_dir=fixed_labels) == []
+    assert [i.code for i in validate_dataset(dataset)] == ['unknown_class']

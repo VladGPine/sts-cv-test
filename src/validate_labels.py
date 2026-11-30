@@ -249,10 +249,10 @@ def load_classes(path: Path) -> list[str]:
     return lines
 
 
-def validate_dataset(dataset_dir: Path) -> list[Issue]:
+def validate_dataset(dataset_dir: Path, labels_dir: Path | None = None) -> list[Issue]:
     classes = load_classes(dataset_dir / 'classes.txt')
     images_dir = dataset_dir / 'images'
-    labels_dir = dataset_dir / 'labels'
+    labels_dir = dataset_dir / 'labels' if not labels_dir else labels_dir
 
     issues = []
     images = {}
@@ -310,9 +310,10 @@ def validate_dataset(dataset_dir: Path) -> list[Issue]:
 def main() -> None:
     parser = argparse.ArgumentParser(description='Validate YOLO dataset: images, labels, classes.txt')
     parser.add_argument('dataset_dir', type=Path)
+    parser.add_argument('--labels', type=Path, default=None)
     args = parser.parse_args()
 
-    issues = validate_dataset(args.dataset_dir)
+    issues = validate_dataset(args.dataset_dir, labels_dir=args.labels)
 
     if not issues:
         print('No issues found')
