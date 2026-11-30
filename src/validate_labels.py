@@ -1,4 +1,5 @@
 import argparse
+import sys
 from collections import Counter
 from pathlib import Path
 from PIL import Image
@@ -313,15 +314,22 @@ def main() -> None:
 
     issues = validate_dataset(args.dataset_dir)
 
+    if not issues:
+        print('No issues found')
+        return
+
     for issue in issues:
         location = f'{issue.file}:{issue.line}' if issue.line else issue.file
         print(f'[{issue.severity}] {issue.code:<20} {location:<50}  {issue.message}')
 
-    print('-----------------', end='\n')
+    print('-----------------')
     print('Summary:')
 
     for code, count in Counter(issue.code for issue in issues).most_common():
         print(f'  {code:<20} {count}')
+
+    if any(issue.severity == 'error' for issue in issues):
+        sys.exit(1)
 
 
 if __name__ == '__main__':
