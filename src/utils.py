@@ -83,9 +83,7 @@ def draw_boxes(image_path: Path, label_path: Path | None, classes: list[str], ou
     image.save(output_path, quality=90)
 
 
-def render_samples(dataset_dir: Path, output_dir: Path, classes: list[str]) -> list[Path]:
-    images_dir = dataset_dir / 'images'
-    labels_dir = dataset_dir / 'labels'
+def render_samples(images_dir: Path, labels_dir: Path, output_dir: Path, classes: list[str]) -> list[Path]:
     saved = []
 
     for image_path in sorted(images_dir.iterdir()):
@@ -113,6 +111,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Draw YOLO boxes on every image of a dataset for visual review')
     parser.add_argument('dataset_dir', type=Path, help='folder with classes.txt, images/, labels/')
     parser.add_argument('output_dir', type=Path, help='where to save images with boxes')
+    parser.add_argument('--labels', type=Path, default=None, help='labels folder, default: <dataset_dir>/labels')
     args = parser.parse_args()
 
     saved_files = render_samples(args.dataset_dir, args.output_dir, load_classes(args.dataset_dir / 'classes.txt'))

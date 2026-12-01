@@ -9,7 +9,8 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel
 
-from src.utils import file_sha256
+from src.dataset_report import write_manifest, build_report, read_review, collect_stats
+from src.utils import file_sha256, render_samples
 from src.validate_labels import IMAGE_FORMATS, Issue, load_classes, validate_dataset
 
 
@@ -21,6 +22,7 @@ GROUP_RULES = [
 ]
 SPLITS = ('train', 'val', 'test')
 DEFAULT_ANNOTATIONS = Path('data/annotations/labels')
+DEFAULT_REPORTS = Path('reports')
 
 
 class DatasetValidationError(Exception):
@@ -154,6 +156,37 @@ def prepare_dataset(
     )
 
 
+def write_reports(args: argparse.Namespace, result: PrepareResult) -> None:
+    reports_dir = args.reports
+
+    for split in SPLITS:
+        samples_dir = reports_dir / 'samples' / split
+        shutil.rmtree(samples_dir, ignore_errors=True)
+        render_samples(args.output / 'images' / split, args.output / 'labels' / split, samples_dir, result.classes)
+
+    manifest_files = write_manifest(args.output, reports_dir / 'manifest.sha256')
+
+    command = (f'python -m src.prepare_dataset --input {args.input.as_posix()} '
+               f'--output {args.output.as_posix()} --seed {args.seed}')
+
+    if args.annotations != DEFAULT_ANNOTATIONS:
+        command += f' --annotations {args.annotations.as_posix()}'
+
+    report = build_report(
+        command=command,
+        classes=result.classes,
+        assignment=result.assignment,
+        groups={stem: group_key(stem) for stem in result.assignment},
+        duplicates=result.duplicates,
+        source_issues=validate_dataset(args.input),
+        warnings=result.warnings,
+        review=read_review(args.annotations.parent / 'review.csv'),
+        stats=collect_stats(args.output, result.classes),
+        manifest_files=manifest_files,
+    )
+    (reports_dir / 'dataset_report.md').write_text(report, encoding='utf-8')
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description='Validate, split and write a YOLO dataset')
     parser.add_argument('--input', type=Path, required=True, help='source dataset: classes.txt, images/, labels/')
@@ -161,6 +194,8 @@ def main() -> None:
     parser.add_argument('--seed', type=int, default=42, help='random seed for the split')
     parser.add_argument('--annotations', type=Path, default=DEFAULT_ANNOTATIONS,
                         help=f'corrected labels (default: {DEFAULT_ANNOTATIONS})')
+    parser.add_argument('--reports', type=Path, default=DEFAULT_REPORTS,
+                        help=f'where to write report, samples and manifest (default: {DEFAULT_REPORTS})')
     parser.add_argument('--val-ratio', type=float, default=0.15)
     parser.add_argument('--test-ratio', type=float, default=0.15)
     args = parser.parse_args()
@@ -174,15 +209,19 @@ def main() -> None:
             print(f'[error] {issue.code:<20} {location}  {issue.message}')
         print(f'Dataset is not built: {exc}')
         sys.exit(1)
-    except (FileNotFoundError, ValueError) as exc:     # неверный путь или сломанный classes.txt
+    except (FileNotFoundError, ValueError) as exc:  # неверный путь или сломанный classes.txt
         print(f'Dataset is not built: {exc}')
         sys.exit(1)
+
+    write_reports(args, result)
 
     counts = {split: list(result.assignment.values()).count(split) for split in SPLITS}
     print(f'Dataset written to {args.output}')
     print('  ' + ', '.join(f'{split}: {count}' for split, count in counts.items()))
     print(f'  duplicates removed: {sum(len(group) - 1 for group in result.duplicates)}')
     print(f'  warnings: {len(result.warnings)}')
+    print(f'Report: {args.reports / "dataset_report.md"}, samples: {args.reports / "samples"}, '
+          f'manifest: {args.reports / "manifest.sha256"}')
 
 
 if __name__ == '__main__':

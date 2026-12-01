@@ -1,0 +1,41 @@
+image,status,comment
+0 - 2025-04-16 16-59-56-449_00009570.jpg,annotated,no label file; semi-trailer truck and truck with trailer annotated
+0 - 2025-04-16 16-59-56-449_00026790.jpg,ok,
+000000012993.jpg,annotated,no label file; annotated from scratch
+000000137491.jpg,annotated,no label file; annotated from scratch
+000000403134.jpg,annotated,no label file; annotated from scratch
+000000566364.jpg,annotated,no label file; annotated from scratch
+01-04-2023 183852.png,ok,
+05-04-2023 220421.png,ok,
+05-04-2023 220626.png,ok,
+05-04-2023 220818.png,ok,
+05-04-2023 220839.png,fixed,box 9: class car -> truck
+102_9aug202317009.png,annotated,no label file; annotated from scratch
+10_9aug202317009.png,fixed,4-5 pedestrians not labeled -> added
+11_170709082023.png,fixed,car in bottom-left corner not labeled -> added
+12_170709082023.png,ok,
+15-08-2021_Погоня_Усть-Кут38.jpg,fixed,box 11: class bus -> car
+1649839828.0003297.jpg,annotated,no label file; annotated from scratch
+1_170709082023.png,fixed,box 5 car: right edge corrected; box 29: class bus -> car
+2_170709082023.png,fixed,box 15 police: shadow excluded; box 10: class bus -> truck
+2ca2bd9s-1920.jpg,ok,
+3f481679a0862dadddb7d97b7351cf67.jpeg,ok,
+4d3c2d6s-1920.jpg,fixed,box 2: class police -> car; trailer not labeled -> added
+Licoil_wide_1213.png,annotated,no label file; 1 car annotated
+Screenshot from 2023-06-05 14-31-50.png,fixed,1 car not labeled -> added
+Screenshot_112.jpg,annotated,no label file; annotated from scratch
+screenshot_1529.png,fixed,motorcycle riders were labeled as pedestrian -> fixed (rule 9)
+screenshot_1760.png,annotated,no label file; annotated from scratch
+vlcsnap-2022-09-01-11h49m01s294.png,ok,
+Снимок экрана от 2023-06-05 14-24-28.png,ok,
+Снимок экрана от 2023-06-05 14-29-47.png,ok,
+Снимок экрана от 2023-06-05 16-05-35.png,fixed,"boxes 33, 35, 36, 37 pedestrian and 17 car shifted -> redrawn (17, 37 were outside image); box 15: fire_truck -> police; box 12: bus -> police"
+Снимок экрана от 2023-06-06 10-13-51.png,ok,
+Снимок экрана от 2023-06-07 14-29-35.png,ok,
+Снимок экрана от 2023-06-07 14-47-51.png,ok,
+Снимок экрана от 2023-06-07 14-48-31.png,fixed,pedestrians not labeled -> added
+Снимок экрана от 2023-06-07 14-51-32.png,ok,
+Снимок экрана от 2023-06-07 16-42-06.png,fixed,"boxes 34, 41: unknown class 11 -> pedestrian; boxes 22, 23, 24: bus -> car; Gazelle van not labeled -> added as car (rule 10)"
+Снимок экрана от 2023-06-08 11-35-27.png,ok,
+Снимок экрана от 2023-06-08 11-38-38.png,fixed,pedestrian in top-right corner not labeled -> added
+Снимок экрана от 2023-06-08 11-38-52.png,fixed,"box 1 fire_truck: wrong height (was outside image) -> redrawn; box 2: ambulance -> car, shifted -> redrawn; boxes 16 pedestrian, 7, 11, 14 car shifted -> redrawn; boxes 4, 6, 13 car: no object -> removed; 4 cars in column not labeled -> added"
