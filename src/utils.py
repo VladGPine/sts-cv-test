@@ -1,4 +1,5 @@
 import hashlib
+import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -101,6 +102,18 @@ def render_samples(images_dir: Path, labels_dir: Path, output_dir: Path, classes
 def file_sha256(path: Path) -> str:
     with open(path, 'rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def git_commit() -> str:
+    result = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True)
+
+    return result.stdout.strip() if result.returncode == 0 else 'nogit'
+
+
+def git_is_dirty() -> bool:
+    result = subprocess.run(['git', 'status', '--porcelain'], capture_output=True, text=True)
+
+    return result.returncode == 0 and bool(result.stdout.strip())
 
 
 if __name__ == '__main__':

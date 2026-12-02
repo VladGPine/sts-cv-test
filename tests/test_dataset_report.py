@@ -10,6 +10,7 @@ CLASSES = ['car', 'bus', 'person']
 
 
 def test_manifest_lines_are_sorted_sha256sum_format(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     (Path('processed/labels/val')).mkdir(parents=True)
     (Path('processed/images/train')).mkdir(parents=True)
     Path('processed/labels/val/Снимок 01.txt').write_bytes(b'0 0.5 0.5 0.2 0.2\n')
