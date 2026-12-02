@@ -1,3 +1,81 @@
-9359daae4e8a43fcef435feb40eea82eeb37f3d909dddde04aeb9e6b625c9193  processed/dataset.yaml
-de7030234493a8bea844dbe1d8676e68a2c1a4b014c721f0425a22b6df66faec  processed/images/train/a.jpg
-fe1d19931e4f3092800a55299efc6f6e0b806bed3838aa14aebbc94ba55aa549  processed/labels/val/Снимок 01.txt
+102a05a7d8a0f0f4ea93a4cc3e5e799411d00a9aecb8d27b6e82d186c03f404c  data/processed/dataset.yaml
+13f2436caba53fd9bafb783e7048a26153e8959400197eda4f2db217e1e8c8f4  data/processed/images/test/000000137491.jpg
+d7caad938264d8333dd8ea05d3d1032ca5d9d5ceb09778d53df4e9c75ecd6548  data/processed/images/test/Screenshot from 2023-06-05 14-31-50.png
+632185ae5f14eb92b03d05dde3d1843c30d438e3808578625f9ba3c718edb295  data/processed/images/test/Screenshot_112.jpg
+443a8e88f352fef31cf4dcdb0da8bcf500e590b2573b281d39ca34b6f0b4d16e  data/processed/images/test/Снимок экрана от 2023-06-05 14-24-28.png
+10d692f98bc1d65dffa2e9fab3065b90b9abeee3561a058d71c05727c6e3247c  data/processed/images/test/Снимок экрана от 2023-06-05 14-29-47.png
+6680702c1ac7df024429926e93f908015d089975f76d407a30179b5f6802ddd5  data/processed/images/test/Снимок экрана от 2023-06-05 16-05-35.png
+0362879ec0a8e2ac7447b99fe64547b0af3e6efe2fc0beba6eb29da76c0c1f5a  data/processed/images/train/0 - 2025-04-16 16-59-56-449_00009570.jpg
+ffafc4f67ab162161f667455034a347f56f044427787afcd608787caf0b4e244  data/processed/images/train/0 - 2025-04-16 16-59-56-449_00026790.jpg
+3b05ac8d474dbc28903310a803beb1c417335cadf87ed7b05735b0385872aa6e  data/processed/images/train/000000012993.jpg
+8e40e61fc6ac28a65c0c9d6e22f386c550f4826f5e044bd2923e976386bf22e3  data/processed/images/train/000000403134.jpg
+7597b29b0bb5f659bd6e965e4c1e596b8d146dbf4f026370df276d9ad225f29f  data/processed/images/train/000000566364.jpg
+29a33784821fdc955426920fddd019a8af1ec80b6d43c9861f8510a65a13b82c  data/processed/images/train/05-04-2023 220421.png
+0b8edf0d0832259aeab8663cb2e332c8b101447fa239e4c552332f7c3f2195ee  data/processed/images/train/05-04-2023 220626.png
+1fb198b4612caa9daa26e591ff1a47c96dbe57340b58e12d3fa020e19a1047c2  data/processed/images/train/05-04-2023 220818.png
+30244d9927aea5b898500eeb38839e3a95df230d767beccddde02042caced9bc  data/processed/images/train/05-04-2023 220839.png
+41011ad0b4e4f66b22f842a55b0603f9183330494798dbc34874100125b7b449  data/processed/images/train/11_170709082023.png
+f7b59e77f78cfe3476f33445602fed630a4d729f371c643255d516be4d4a76ff  data/processed/images/train/12_170709082023.png
+28b707864b13b4f4e11f00abdc169b77f41a9e9d27e6e1ec5e7ead173cf1bec2  data/processed/images/train/15-08-2021_Погоня_Усть-Кут38.jpg
+4495187cdba87b07c5641891484c75b99ba70f8d1d31661054c713460fd54b88  data/processed/images/train/1649839828.0003297.jpg
+70762c61fe081d14e7a00fa87e386288b7e9f00e455cf0efc624ee2e7b9e9155  data/processed/images/train/1_170709082023.png
+c4e0b787720ce5c13fef42d740545fce14aa96048512c550a7d872078503cefb  data/processed/images/train/2_170709082023.png
+c7d090f875792e266aa7c101683cb8e5ae3378468b383e3786bb966a70e93c9b  data/processed/images/train/2ca2bd9s-1920.jpg
+f8c4e2bbd6dbef3b7a7a4af588a6b9fd29190bd14e74ade14f93ce81cd30d84a  data/processed/images/train/3f481679a0862dadddb7d97b7351cf67.jpeg
+b0677cccb3ba5e182fd085280200dbf058dfb1cae72fea4401bf8c2808a2023f  data/processed/images/train/screenshot_1529.png
+ad851f1d18c9e3a443a0a46aec67880eff1c5b85c2589db7f4d6b54895095554  data/processed/images/train/screenshot_1760.png
+01f5f4a1925014e677071d93caae3fc269f0121ee7e906cc5dd21df7dbd22b87  data/processed/images/train/vlcsnap-2022-09-01-11h49m01s294.png
+3ac9beef4b708763abe4dfb9e5605776f5cafba2cff1720e270390fe511dea93  data/processed/images/train/Снимок экрана от 2023-06-07 14-29-35.png
+98ed4ee68ee8bf4fb6e9582b54fce391f04e448395f23f144ccaa9f2d9f51b23  data/processed/images/train/Снимок экрана от 2023-06-07 14-47-51.png
+379529cc1c5d4971e2a240ec8fd348cd5ecf5acc56a7295dfb931a9741334536  data/processed/images/train/Снимок экрана от 2023-06-07 14-48-31.png
+356aa896463ffd45635adb9214e6e51839a4a0b551ec9170f6756927e104e9ec  data/processed/images/train/Снимок экрана от 2023-06-07 14-51-32.png
+b956ab1d7af1c7ddd112fbeb0f763d4c708cd5140d35406e6a679404c8ee6a1a  data/processed/images/train/Снимок экрана от 2023-06-07 16-42-06.png
+43a6c2b10edaf7155036c3b1d68d189be14ceaf82b5d4f62cc3cb471ae1736a6  data/processed/images/train/Снимок экрана от 2023-06-08 11-35-27.png
+9ff7a1c947a8e05851c41a2507f97b18bfa69a42e445b809906256faef9b7123  data/processed/images/train/Снимок экрана от 2023-06-08 11-38-38.png
+de21f6e365fc12a231f3831262184df12ea31d897bdff41553a75cd90b757a18  data/processed/images/train/Снимок экрана от 2023-06-08 11-38-52.png
+eb1fbce2a133292bb39f4ba335d641a484bd3f3aa8ef414234af6f1a839817bf  data/processed/images/val/01-04-2023 183852.png
+e5b9504737a92704515ce26938da82b4a0d4667340d22f9f4d988d9923d9d69b  data/processed/images/val/102_9aug202317009.png
+6fc888d0f537687fd466068807fcb6e677930ebccc1ebd9e952e7cea81f25be1  data/processed/images/val/10_9aug202317009.png
+799ca64cf6734fa07f6657ab42dfaba8da08ad6a69ef63637bc99e5955d13ea3  data/processed/images/val/4d3c2d6s-1920.jpg
+5b6146e8972fc3c07be6ed339724f606ddde7700a49bf500e01249c65cb35474  data/processed/images/val/Licoil_wide_1213.png
+33f4afac3b46bd78a58180422b311726647488d59945524f5b1bfed50fbf7e8f  data/processed/images/val/Снимок экрана от 2023-06-06 10-13-51.png
+adafe0aa31d239e3da53d879d105cb2f47e7b70b7c150b5129da2916b054265f  data/processed/labels/test/000000137491.txt
+615167fb6da665231aa815c1c7f45299fbe629cedfc35681d9421bbfe7559636  data/processed/labels/test/Screenshot from 2023-06-05 14-31-50.txt
+73820e62e337deffc1d9d319983ac51c66a912363df215167338129e5f94adc1  data/processed/labels/test/Screenshot_112.txt
+dd0d55e78a10ab54892acb9a695afb7396d718c7b1cd404fc75a4853bc442df7  data/processed/labels/test/Снимок экрана от 2023-06-05 14-24-28.txt
+ed0f468297d06b11152f5fccce28336ea7bcca5006e8ea1eedabbd7cc1964bd8  data/processed/labels/test/Снимок экрана от 2023-06-05 14-29-47.txt
+f9e63de3cb4dccff3520f952e0c9e1efcb42eb02e2eaafb4b8271d1a21c87cfd  data/processed/labels/test/Снимок экрана от 2023-06-05 16-05-35.txt
+ee59d063f2acb82a56428fc39663e61de9ef4287ecf332447d03aeca6ae2a20a  data/processed/labels/train/0 - 2025-04-16 16-59-56-449_00009570.txt
+d5eb84cac98361ad5d2a060342fe1d4c3147015deeb09f4311aa4d462dbe3efb  data/processed/labels/train/0 - 2025-04-16 16-59-56-449_00026790.txt
+8276e6e62ff4408190a2f17e2b19f02052838f2bb00e2165318aa4d44cad66a8  data/processed/labels/train/000000012993.txt
+d14f4b440676a3f89ddef40a1ad316abb5fb9ba15572d15ebeab93abd74a7042  data/processed/labels/train/000000403134.txt
+6eabed6c81e90157f9fcf7b894fe223fd3d26534114b6725e74df9c09e773926  data/processed/labels/train/000000566364.txt
+a5ff6910914ee30c0e51bb62483a0366d0e3bb0a70a243846e7ddae6a5038da0  data/processed/labels/train/05-04-2023 220421.txt
+0f95543ab77255e6bff4f601068dd920604edd98ffdf899bcb0accaa06107b4b  data/processed/labels/train/05-04-2023 220626.txt
+b50500a1133160d38ca8040eff703bdc4e6e84c8ace7d75f62ee03b69fe7b7ac  data/processed/labels/train/05-04-2023 220818.txt
+f83cebb54db35d63b3b62d6815bb5f8994c904f5cb093edc95b6bab009afaaaa  data/processed/labels/train/05-04-2023 220839.txt
+8b792ad11692d1d1c5ce4a667c7ab68c5c4d40316f7c1f7350c7370b517c18e6  data/processed/labels/train/11_170709082023.txt
+8182a5a0a657fdbadb6903378bfdbb3bc5d6f608666423ada5983c8254dd9c50  data/processed/labels/train/12_170709082023.txt
+5bb8bc3a948f0340911207fdbd41a37fc6b32cc7a2447330c2025a0df9314fbd  data/processed/labels/train/15-08-2021_Погоня_Усть-Кут38.txt
+ea0912c6455070eb94a97c5e308592e1d27fb4b4da1bda31c3749e4e53592403  data/processed/labels/train/1649839828.0003297.txt
+4593114fcad2eba9aa6f59e7fa1afac5e745c7dc8d64014f52f74fea713d9f0b  data/processed/labels/train/1_170709082023.txt
+5b8ab365bcc89e77ddb7fc537772d89552974a49eaf616c1e4dde58663c676b4  data/processed/labels/train/2_170709082023.txt
+d52dd724f8beeec0d68bac83a2ddf81e56d10be121aa73e9b37cb4eb946c1fc9  data/processed/labels/train/2ca2bd9s-1920.txt
+37053bd038329007e28f97e8c5d80f5f9965fd70ea4e686b80c87170dd830d6c  data/processed/labels/train/3f481679a0862dadddb7d97b7351cf67.txt
+dc3baeacee95422a6b987496b70753b47f16599edb1bbdca842351202d60b30c  data/processed/labels/train/screenshot_1529.txt
+5c2f45b1f19753c47868c30f545a1f07cc4e889d52c47cfe3840220d0ba73ffd  data/processed/labels/train/screenshot_1760.txt
+b92799a32148a2be375269ff9414cbda15fdc4e5f0419737461b78072f40f98b  data/processed/labels/train/vlcsnap-2022-09-01-11h49m01s294.txt
+d5cdc6cea19b18711d46899ddaf39f619fca4879992fe47c6446e4389d045175  data/processed/labels/train/Снимок экрана от 2023-06-07 14-29-35.txt
+7c1b7d07c41c1f8607a3f5c9b13ec542fdc299fd92e4ab9eeebb27e05c670170  data/processed/labels/train/Снимок экрана от 2023-06-07 14-47-51.txt
+4bd2b7f16b75a07fde1f8261ec50de35da247ae5ba63eec2bb61a1d4165edc11  data/processed/labels/train/Снимок экрана от 2023-06-07 14-48-31.txt
+41352f22821c17956a7d8f06be266dc3208567d2cff8c44e364f41aacc115c96  data/processed/labels/train/Снимок экрана от 2023-06-07 14-51-32.txt
+347d683d5b6c8882d26b6af8dbc34a688670a9937a04e62730488e32c67c383a  data/processed/labels/train/Снимок экрана от 2023-06-07 16-42-06.txt
+cf635921427b2cfba837036f3a8fd01b6c2a99ae32a381ef1e27cbc2f7cb81dd  data/processed/labels/train/Снимок экрана от 2023-06-08 11-35-27.txt
+eacc174814c32fd05e26d34d620a3b4bab9706e7790624318ca59b3c09cb4dbd  data/processed/labels/train/Снимок экрана от 2023-06-08 11-38-38.txt
+654916dc87f10838dd739f7e3b881f6eb0e349610aed75df3bbb2eeb117070c8  data/processed/labels/train/Снимок экрана от 2023-06-08 11-38-52.txt
+2f678e02ded7f43668dfd58b12b660dfc9d06c5b8d57420edfbf3f7c633ea3de  data/processed/labels/val/01-04-2023 183852.txt
+de038b77ee475e9a58ae9133395f7ceea1eb343bf21b5251a6a40ca51d95fe53  data/processed/labels/val/102_9aug202317009.txt
+933e114bd7b36b68cd816a45e922eda51a7f41329d157514cc48705a8361b82e  data/processed/labels/val/10_9aug202317009.txt
+a2b5ca939b7b325a16cf8133efa2dfd55cedabbf1de16d3a11dde9544aa9560b  data/processed/labels/val/4d3c2d6s-1920.txt
+f7fcd8c53f2641585a9d66c1787e446ed1d5b9f56ddb2f534fbe29a8e3689e1e  data/processed/labels/val/Licoil_wide_1213.txt
+c8bcb88a4e05d841f8bea713646bf15b95cfaa272feac1b0420a3132fe42f123  data/processed/labels/val/Снимок экрана от 2023-06-06 10-13-51.txt
