@@ -14,7 +14,7 @@ train:
   plots: true
 
 dry_run:
-  epochs: 10
+  epochs: 1
   imgsz: 320
   batch: 4
   fraction: 0.5
